@@ -1,0 +1,51 @@
+name: FinScan
+options:
+  bundleIdPrefix: com.finscan
+  deploymentTarget:
+    iOS: "14.0"
+    tvOS: "14.0"
+  xcodeVersion: "12.5"
+
+targets:
+  FinScan-iOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: .
+        excludes:
+          - "**/*_tvOS.swift"
+          - "**/ContentView_tvOS.swift"
+    resources:
+      - FinScan.xcdatamodeld
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.finscan.ios
+      INFOPLIST_FILE: Info-iOS.plist
+      CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - framework: SwiftUI
+      - framework: CoreData
+      - framework: VisionKit
+      - framework: Vision
+      - framework: Charts
+
+  FinScan-tvOS:
+    type: application
+    platform: tvOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: .
+        excludes:
+          - "**/*_iOS.swift"
+          - "**/AddExpenseView.swift"
+          - "**/ReceiptScannerView.swift"
+    resources:
+      - FinScan.xcdatamodeld
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.finscan.tvos
+      INFOPLIST_FILE: Info-tvOS.plist
+      CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - framework: SwiftUI
+      - framework: CoreData
+      - framework: Charts
